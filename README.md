@@ -44,10 +44,10 @@
 
 ### 方式一 HA 内置 Marketplace 安装（推荐，HA 2026.11+）
 
-前置条件：本项目已发布为**公开 GitHub 仓库**（仓库根目录含 `hacs.json`，见本仓库）。
+前置条件：仓库已发布，地址 **https://github.com/lxg20082008/siemens-water**。
 
 1. 「设置」→「Marketplace」（HA 2026.11 起内置商店，替代 HACS）
-2. 右上角「Add from link」→ 输入仓库地址（如 `owner/siemens-water` 或完整 URL）
+2. 右上角「Add from link」→ 输入 `lxg20082008/siemens-water`
 3. 类型若未自动识别，手动选 `integration` → Add
 4. 打开仓库页 → Install → 确认版本 → 重启 Home Assistant
 5. 「设置」→「设备与服务」→「添加集成」→ 搜索 `西门子嵌饮机`（siemens_water）
