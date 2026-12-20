@@ -72,8 +72,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     pass
                 return {"biwd": biwd, "ha_id": ha_id, "settings": settings, "usage": usage}
             except ApiError as exc:
-                # 10001=Invalid token → 尝试自动续期后重试一次
-                if exc.code == 10001 and attempt == 1 and await _refresh_token():
+                # 10001=Invalid token、401=未授权（token 过期吊销）→ 自动续期后重试一次
+                if exc.code in (10001, 401) and attempt == 1 and await _refresh_token():
                     _LOGGER.info("token 已刷新，重试拉取数据")
                     continue
                 raise UpdateFailed(str(exc)) from exc
